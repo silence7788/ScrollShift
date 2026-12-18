@@ -6,6 +6,15 @@ ScrollShift is a minimal macOS scroll-direction utility. It keeps the trackpad's
 
 It intentionally does one thing well: make ordinary mouse wheels and the trackpad feel consistent, while staying extremely lightweight in the background.
 
+## Two Independent Packages
+
+ScrollShift ships as two independent packages:
+
+- **Standard `ScrollShift.app`**: menu bar mode with toggles and a status icon
+- **Lite `ScrollShiftLite.app`**: background-only mode with no menu bar icon, enabled by default at login, and lower resource usage
+
+You can choose either one; they do not require each other and do not switch between modes.
+
 ## Features
 
 - Reverses traditional mouse-wheel scrolling
@@ -69,6 +78,12 @@ Build only the command-line daemon:
 make
 ```
 
+Build the Lite disk image:
+
+```sh
+make lite-dmg
+```
+
 ## Technical Notes
 
 ScrollShift uses a `CGEventTap` to observe scroll-wheel events and only modifies traditional, non-continuous wheel input. Continuous trackpad events are passed through untouched, so trackpad gestures are not affected.
@@ -76,6 +91,8 @@ ScrollShift uses a `CGEventTap` to observe scroll-wheel events and only modifies
 The core implementation lives in [main.c](main.c) and [App/main.m](App/main.m).
 
 The current version distinguishes wheels from trackpads using `kCGScrollWheelEventIsContinuous`, which is lightweight and effective for ordinary wired and wireless mice.
+
+The Lite binary links only against `CoreGraphics`, `CoreFoundation`, and `ApplicationServices`; it does not load `AppKit`, which keeps its memory footprint lower than the menu bar version.
 
 ## Performance
 

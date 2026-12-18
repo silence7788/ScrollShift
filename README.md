@@ -6,6 +6,15 @@ ScrollShift 是一个极简的 macOS 滚轮方向修正工具。它保留触摸�
 
 它不追求大而全，只做一件事：让普通鼠标滚轮和触摸板方向一致，并保持极低的后台占用。
 
+## 两种独立安装包
+
+ScrollShift 提供两个互不依赖的安装包：
+
+- **常规版 `ScrollShift.app`**：菜单栏常驻模式，带开关和状态图标
+- **Lite 版 `ScrollShiftLite.app`**：后台-only 模式，无菜单栏图标，默认开机自启，资源占用更低
+
+两个包可以按需二选一，不需要同时安装，也不会互相切换。
+
 ## 功能
 
 - 反转传统鼠标滚轮的滚动方向
@@ -71,6 +80,12 @@ make dmg
 make
 ```
 
+构建 Lite 版安装镜像：
+
+```sh
+make lite-dmg
+```
+
 ## 技术说明
 
 ScrollShift 使用 macOS 的 `CGEventTap` 监听滚轮事件，并只处理传统的、非连续的滚轮输入。对于触摸板产生的连续滚动事件，ScrollShift 会直接放行，因此不会干扰触摸板手势。
@@ -78,6 +93,8 @@ ScrollShift 使用 macOS 的 `CGEventTap` 监听滚轮事件，并只处理传�
 核心实现位于 [main.c](main.c) 和 [App/main.m](App/main.m)。
 
 当前版本使用 `kCGScrollWheelEventIsContinuous` 区分滚轮和触摸板，这是轻量且有效的方案，适合普通有线或无线鼠标。
+
+Lite 版二进制只链接 `CoreGraphics`、`CoreFoundation` 和 `ApplicationServices`，不加载 `AppKit`，因此比常规菜单栏模式更省内存。
 
 ## 性能
 
