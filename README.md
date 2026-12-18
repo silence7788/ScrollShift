@@ -8,12 +8,12 @@ ScrollShift 是一个极简的 macOS 滚轮方向修正工具。它保留触摸�
 
 ## 两种独立安装包
 
-ScrollShift 提供两个互不依赖的安装包：
+ScrollShift 提供两个互不依赖的安装包，用户只需要二选一：
 
-- **常规版 `ScrollShift.app`**：菜单栏常驻模式，带开关和状态图标
-- **Lite 版 `ScrollShiftLite.app`**：后台-only 模式，无菜单栏图标，默认开机自启，资源占用更低
+- **全量版 `ScrollShift.app`**：菜单栏应用，提供反向滚动开关和开机自启设置，适合希望可视化控制的用户
+- **Lite 版 `ScrollShiftLite.app`**：纯后台守护进程，不显示菜单栏图标，默认开机自启，资源占用更低，适合不需要界面的用户
 
-两个包可以按需二选一，不需要同时安装，也不会互相切换。
+两个包不会互相切换，也不需要同时安装。
 
 ## 功能
 
@@ -43,13 +43,20 @@ ScrollShift 提供两个互不依赖的安装包：
 
 ## 安装
 
-1. 下载 `ScrollShift-v0.1.0-macOS.dmg`
-2. 双击打开镜像
-3. 将 `ScrollShift.app` 拖入 `Applications`
-4. 启动应用
-5. 在系统提示中授予“辅助功能”权限
+按需下载其中一个版本：
 
-应用会常驻在 macOS 右上角菜单栏中，不占用 Dock 图标。
+- 全量版：`ScrollShift-v0.1.0-macOS.dmg`
+- Lite 版：`ScrollShiftLite-v0.1.0-macOS.dmg`
+
+安装步骤相同：
+
+1. 双击打开镜像
+2. 将对应的 `.app` 拖入 `Applications`
+3. 启动应用
+4. 在系统提示中授予“辅助功能”权限
+
+全量版会常驻在 macOS 右上角菜单栏中；Lite 版不会显示菜单栏图标。
+
 
 ## 使用
 
