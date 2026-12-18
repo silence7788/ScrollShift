@@ -108,7 +108,7 @@ Lite 版二进制只链接 `CoreGraphics`、`CoreFoundation` 和 `ApplicationSer
 在一台 Apple Silicon Mac 上实测：
 
 - 二进制约 34 KB
-- 空闲时 RSS 约 10 MB
+- 空闲时 RSS 约 2 MB
 - CPU 占用约 0%
 - 长时间后台运行无内存增长
 
