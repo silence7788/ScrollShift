@@ -8,10 +8,14 @@ ScrollShift 是一个极简的 macOS 滚轮方向修正工具。它保留触摸�
 
 ## 两种独立安装包
 
-ScrollShift 提供两个互不依赖的安装包，用户只需要二选一：
+ScrollShift 提供两个互不依赖的安装包，用户只需要二选一。
 
-- **全量版 `ScrollShift.app`**：菜单栏应用，提供反向滚动开关和开机自启设置，适合希望可视化控制的用户
-- **Lite 版 `ScrollShiftLite.app`**：纯后台守护进程，不显示菜单栏图标，默认开机自启，资源占用更低，适合不需要界面的用户
+| 维度 | 全量版 `ScrollShift.app` | Lite 版 `ScrollShiftLite.app` |
+| --- | --- | --- |
+| 界面 | 菜单栏图标 + 开关 | 纯后台，无菜单栏图标 |
+| 控制方式 | 图形菜单直接切换 | 默认开启，随登录自动运行 |
+| 适合人群 | 希望可视化控制 | 追求极致轻量、几乎无感 |
+| 安装包 | `ScrollShift-v0.1.0-macOS.dmg` | `ScrollShiftLite-v0.1.0-macOS.dmg` |
 
 两个包不会互相切换，也不需要同时安装。
 
@@ -107,10 +111,15 @@ Lite 版二进制只链接 `CoreGraphics`、`CoreFoundation` 和 `ApplicationSer
 
 在一台 Apple Silicon Mac 上实测：
 
-- 二进制约 34 KB
-- 空闲时 RSS 约 2 MB
-- CPU 占用约 0%
-- 长时间后台运行无内存增长
+| 指标 | 全量版 | Lite 版 |
+| --- | --- | --- |
+| 空闲内存 | 约 10 MB RSS | 约 2 MB RSS |
+| CPU 占用 | 约 0% | 约 0% |
+| 常驻组件 | 菜单栏应用 | 后台守护进程 |
+| 主要依赖 | AppKit、CoreGraphics 等 | CoreGraphics、CoreFoundation、ApplicationServices |
+| 安装包体积 | 约 54 KB | 约 50 KB |
+
+两个版本都没有观察到长时间后台运行的内存增长。
 
 相比常见菜单栏应用，ScrollShift 的目标是做到“足够小，小到不需要在意”。
 
