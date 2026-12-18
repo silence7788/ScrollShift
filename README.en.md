@@ -8,10 +8,14 @@ It intentionally does one thing well: make ordinary mouse wheels and the trackpa
 
 ## Two Independent Packages
 
-ScrollShift ships as two independent packages. You only need to choose one:
+ScrollShift ships as two independent packages. You only need to choose one.
 
-- **Full `ScrollShift.app`**: a menu bar app with reverse-scrolling and launch-at-login controls, for users who prefer visual controls
-- **Lite `ScrollShiftLite.app`**: a background-only daemon with no menu bar icon, enabled at login by default, and lower resource usage, for users who prefer minimal overhead
+| Aspect | Full `ScrollShift.app` | Lite `ScrollShiftLite.app` |
+| --- | --- | --- |
+| UI | Menu bar icon + toggles | Pure background, no menu bar icon |
+| Control | Toggle directly in the graphical menu | Enabled by default and runs automatically at login |
+| Best for | Users who prefer visual control | Users who want minimal overhead |
+| Package | `ScrollShift-v0.1.0-macOS.dmg` | `ScrollShiftLite-v0.1.0-macOS.dmg` |
 
 The two packages do not switch between modes and do not need to be installed together.
 
@@ -105,10 +109,15 @@ The Lite binary links only against `CoreGraphics`, `CoreFoundation`, and `Applic
 
 Measured on an Apple Silicon Mac:
 
-- Binary size: about 34 KB
-- Idle RSS: about 2 MB
-- CPU usage: about 0%
-- No memory growth observed during long-running tests
+| Metric | Full | Lite |
+| --- | --- | --- |
+| Idle memory | ~10 MB RSS | ~2 MB RSS |
+| CPU usage | ~0% | ~0% |
+| Resident component | Menu bar app | Background daemon |
+| Main dependencies | AppKit, CoreGraphics, etc. | CoreGraphics, CoreFoundation, ApplicationServices |
+| Package size | ~54 KB | ~50 KB |
+
+No memory growth was observed in either version during long-running tests.
 
 ## Known Limitations
 
