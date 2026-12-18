@@ -106,7 +106,7 @@ The Lite binary links only against `CoreGraphics`, `CoreFoundation`, and `Applic
 Measured on an Apple Silicon Mac:
 
 - Binary size: about 34 KB
-- Idle RSS: about 10 MB
+- Idle RSS: about 2 MB
 - CPU usage: about 0%
 - No memory growth observed during long-running tests
 
