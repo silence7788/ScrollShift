@@ -8,12 +8,12 @@ It intentionally does one thing well: make ordinary mouse wheels and the trackpa
 
 ## Two Independent Packages
 
-ScrollShift ships as two independent packages:
+ScrollShift ships as two independent packages. You only need to choose one:
 
-- **Standard `ScrollShift.app`**: menu bar mode with toggles and a status icon
-- **Lite `ScrollShiftLite.app`**: background-only mode with no menu bar icon, enabled by default at login, and lower resource usage
+- **Full `ScrollShift.app`**: a menu bar app with reverse-scrolling and launch-at-login controls, for users who prefer visual controls
+- **Lite `ScrollShiftLite.app`**: a background-only daemon with no menu bar icon, enabled at login by default, and lower resource usage, for users who prefer minimal overhead
 
-You can choose either one; they do not require each other and do not switch between modes.
+The two packages do not switch between modes and do not need to be installed together.
 
 ## Features
 
@@ -41,13 +41,20 @@ ScrollShift is for you if you want:
 
 ## Installation
 
-1. Download `ScrollShift-v0.1.0-macOS.dmg`
-2. Open the disk image
-3. Drag `ScrollShift.app` to `Applications`
-4. Launch the app
-5. Grant Accessibility permission when prompted
+Download either version:
 
-ScrollShift runs as a menu bar app and does not appear in the Dock.
+- Full: `ScrollShift-v0.1.0-macOS.dmg`
+- Lite: `ScrollShiftLite-v0.1.0-macOS.dmg`
+
+The installation steps are the same:
+
+1. Open the disk image
+2. Drag the corresponding `.app` to `Applications`
+3. Launch the app
+4. Grant Accessibility permission when prompted
+
+The full version stays in the macOS menu bar; Lite does not show a menu bar icon.
+
 
 ## Usage
 
